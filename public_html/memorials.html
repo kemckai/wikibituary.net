@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorials - Wikibituary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #7f8c8d;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .auth-buttons button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background 0.3s;
+        }
+        
+        .auth-buttons button:hover {
+            background: #2980b9;
+        }
+        
+        .page-hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), 
+                        url('https://images.unsplash.com/photo-1511895426328-dc8714191300?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .memorials-section {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+        
+        .memorial-card {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .memorial-header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .memorial-name {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .memorial-dates {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .memorial-content {
+            padding: 2rem;
+        }
+        
+        .memorial-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            display: block;
+            border: 5px solid var(--light);
+        }
+        
+        .memorial-bio {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .memorial-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .link-button {
+            background: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: background 0.3s;
+        }
+        
+        .link-button:hover {
+            background: #dde4e6;
+        }
+        
+        .reactions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .reaction-button {
+            background: var(--light);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .reaction-button:hover {
+            background: #dde4e6;
+        }
+        
+        .comments-section {
+            margin-top: 2rem;
+        }
+        
+        .comment {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comment-author {
+            font-weight: bold;
+        }
+        
+        .comment-date {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        .search-section {
+            padding: 2rem 0;
+            background-color: var(--light);
+        }
+        
+        .search-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .search-form input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .search-form button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .search-form button:hover {
+            background: #2980b9;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin: 1rem 0;
+            }
+            
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <a href="index.html" style="color: white; text-decoration: none;">Wikibituary</a>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="memorials.html" style="color: var(--accent);">Memorials</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="funeral-homes.html">For Funeral Homes</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button onclick="openModal('loginModal')">Log In</button>
+                    <button onclick="openModal('signupModal')">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Memorial Pages</h1>
+            <p>Beautiful tributes celebrating lives and preserving memories for future generations.</p>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <div class="container">
+            <div class="search-form">
+                <input type="text" placeholder="Search memorials by name..." id="searchInput">
+                <button onclick="searchMemorials()">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="memorials-section">
+        <div class="container">
+            <h2 class="section-title">Recent Memorials</h2>
+            
+            <div class="memorial-card">
+                <div class="memorial-header">
+                    <h2 class="memorial-name">Eleanor Margaret Johnson</h2>
+                    <div class="memorial-dates">April 12, 1935 - September 8, 2023</div>
+                </div>
+                <div class="memorial-content">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Eleanor Johnson" class="memorial-image">
+                    <div class="memorial-bio">
+                        <p>Eleanor Margaret Johnson lived a life full of love, laughter, and purpose. Born in Springfield, she dedicated 35 years to teaching elementary school children, touching countless young lives with her patience and wisdom.</p>
+                        <p>An avid gardener, Eleanor cultivated a beautiful rose garden that was the envy of her neighborhood. She was also a talented painter, with several of her landscapes displayed in local galleries. Eleanor believed in community service, volunteering at the local food bank well into her retirement.</p>
+                        <p>She is survived by her three children, seven grandchildren, and two great-grandchildren who will continue to cherish her memory and the values she instilled in them.</p>
+                    </div>
+                    <div class="memorial-links">
+                        <a href="#" class="link-button">Family Photos</a>
+                        <a href="#" class="link-button">Favorite Recipes</a>
+                        <a href="#" class="link-button">Gardening Blog</a>
+                        <a href="#" class="link-button">Linked Memorial: Robert Johnson (Husband)</a>
+                    </div>
+                    <div class="reactions">
+                        <button class="reaction-button" onclick="addReaction(this)"><i class="fas fa-heart"></i> 142</button>
+                        <button class="reaction-button" onclick="addReaction(this)"><i class="fas fa-pray"></i> 89</button>
+                        <button class="reaction-button" onclick="addReaction(this)"><i class="fas fa-sad-tear"></i> 203</button>
+                    </div>
+                    <div class="comments-section">
+                        <h3>Memories & Condolences</h3>
+                        <div class="comment">
+                            <div class="comment-header">
+                                <span class="comment-author">Sarah Mitchell</span>
+                                <span class="comment-date">September 10, 2023</span>
+                            </div>
+                            <p>Mrs. Johnson was my third grade teacher and she instilled in me a love of reading that has lasted my entire life. I'll always remember how she made each student feel special and capable.</p>
+                        </div>
+                        <div class="comment">
+                            <div class="comment-header">
+                                <span class="comment-author">Michael Thompson</span>
+                                <span class="comment-date">September 9, 2023</span>
+                            </div>
+                            <p>Eleanor was the heart of our neighborhood. Her beautiful garden was a testament to her caring nature. She will be deeply missed by all who knew her.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="memorial-card">
+                <div class="memorial-header">
+                    <h2 class="memorial-name">Robert James Williams</h2>
+                    <div class="memorial-dates">March 15, 1942 - August 22, 2023</div>
+                </div>
+                <div class="memorial-content">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Robert Williams" class="memorial-image">
+                    <div class="memorial-bio">
+                        <p>Robert James Williams was a devoted husband, father, and grandfather who dedicated his life to serving his community. As a firefighter for 30 years, he saved countless lives and inspired many young people to follow in his footsteps.</p>
+                        <p>In his spare time, Robert was an accomplished woodworker, creating beautiful furniture and toys for his grandchildren. He was also passionate about fishing and spent many peaceful hours by the lake with his family.</p>
+                        <p>Robert's legacy lives on through his children and grandchildren, who continue to embody his values of service, integrity, and love for family.</p>
+                    </div>
+                    <div class="memorial-links">
+                        <a href="#" class="link-button">Fire Department Photos</a>
+                        <a href="#" class="link-button">Woodworking Gallery</a>
+                        <a href="#" class="link-button">Fishing Stories</a>
+                    </div>
+                    <div class="reactions">
+                        <button class="reaction-button" onclick="addReaction(this)"><i class="fas fa-heart"></i> 98</button>
+                        <button class="reaction-button" onclick="addReaction(this)"><i class="fas fa-pray"></i> 67</button>
+                        <button class="reaction-button" onclick="addReaction(this)"><i class="fas fa-sad-tear"></i> 156</button>
+                    </div>
+                    <div class="comments-section">
+                        <h3>Memories & Condolences</h3>
+                        <div class="comment">
+                            <div class="comment-header">
+                                <span class="comment-author">Captain Maria Santos</span>
+                                <span class="comment-date">August 25, 2023</span>
+                            </div>
+                            <p>Bob was not just a colleague, but a mentor and friend. His courage and dedication to the fire service inspired all of us. He will be deeply missed at Station 7.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Wikibituary</h3>
+                    <p>Preserving life stories for future generations through beautiful digital memorials.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="memorials.html">Recent Memorials</a></li>
+                        <li><a href="funeral-homes.html">Create a Memorial</a></li>
+                        <li><a href="funeral-homes.html">For Funeral Homes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="contact.html">Help Center</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="content-removal-request.php">Content Removal Request</a></li>
+                        <li><a href="mailto:legal@wikibituary.com">GDPR Compliance</a></li>
+                        <li><a href="mailto:legal@wikibituary.com">Data Retention Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="privacy-policy.php">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.php">Terms of Service</a></li>
+                        <li><a href="cookie-policy.php">Cookie Policy</a></li>
+                        <li><a href="dmca.php">DMCA Policy</a></li>
+                        <li><a href="accessibility.php">Accessibility Statement</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="https://facebook.com/wikibituary" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="https://twitter.com/wikibituary" target="_blank"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="https://instagram.com/wikibituary" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Wikibituary LLC. All rights reserved. | Preserving memories for future generations.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+                    Licensed Funeral Service Provider | EIN: 12-3456789 | State License: IL-FH-2023-001
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const API_BASE = '/api';
+        
+        // Load memorials on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMemorials();
+        });
+
+        function openModal(modalId) {
+            alert('In a complete implementation, this would open the ' + modalId + ' modal.');
+        }
+
+        function loadMemorials() {
+            fetch(`${API_BASE}/memorials`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        displayMemorials(data.data);
+                    } else {
+                        console.error('Failed to load memorials:', data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading memorials:', error);
+                    // Fallback to static content
+                });
+        }
+
+        function displayMemorials(memorials) {
+            const container = document.querySelector('.memorials-section .container');
+            const existingCards = container.querySelectorAll('.memorial-card');
+            
+            // Remove existing cards except the first one (which is our template)
+            existingCards.forEach((card, index) => {
+                if (index > 0) card.remove();
+            });
+
+            // Add new memorials
+            memorials.forEach(memorial => {
+                const card = createMemorialCard(memorial);
+                container.appendChild(card);
+            });
+        }
+
+        function createMemorialCard(memorial) {
+            const card = document.createElement('div');
+            card.className = 'memorial-card';
+            
+            const birthDate = memorial.date_of_birth ? new Date(memorial.date_of_birth).toLocaleDateString() : '';
+            const passingDate = memorial.date_of_passing ? new Date(memorial.date_of_passing).toLocaleDateString() : '';
+            const dates = birthDate && passingDate ? `${birthDate} - ${passingDate}` : '';
+            
+            card.innerHTML = `
+                <div class="memorial-header">
+                    <h2 class="memorial-name">${memorial.title}</h2>
+                    <div class="memorial-dates">${dates}</div>
+                </div>
+                <div class="memorial-content">
+                    <img src="${memorial.photo_url || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80'}" 
+                         alt="${memorial.title}" class="memorial-image">
+                    <div class="memorial-bio">
+                        <p>${memorial.biography || 'Biography not available.'}</p>
+                    </div>
+                    <div class="memorial-links">
+                        <a href="#" class="link-button">Family Photos</a>
+                        <a href="#" class="link-button">Memories</a>
+                        <a href="#" class="link-button">Condolences</a>
+                    </div>
+                    <div class="reactions">
+                        <button class="reaction-button" onclick="addReaction(${memorial.id}, 'heart', this)">
+                            <i class="fas fa-heart"></i> ${memorial.reaction_count || 0}
+                        </button>
+                        <button class="reaction-button" onclick="addReaction(${memorial.id}, 'pray', this)">
+                            <i class="fas fa-pray"></i> ${memorial.reaction_count || 0}
+                        </button>
+                        <button class="reaction-button" onclick="addReaction(${memorial.id}, 'tear', this)">
+                            <i class="fas fa-sad-tear"></i> ${memorial.reaction_count || 0}
+                        </button>
+                    </div>
+                    <div class="comments-section">
+                        <h3>Memories & Condolences</h3>
+                        <div id="comments-${memorial.id}">
+                            <!-- Comments will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function addReaction(memorialId, reactionType, button) {
+            fetch(`${API_BASE}/memorial?id=${memorialId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    reaction_type: reactionType
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const count = parseInt(button.textContent.match(/\d+/)[0]);
+                    button.innerHTML = button.innerHTML.replace(/\d+/, count + 1);
+                    
+                    // Simple animation
+                    button.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        button.style.transform = 'scale(1)';
+                    }, 200);
+                } else {
+                    console.error('Failed to add reaction:', data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error adding reaction:', error);
+            });
+        }
+
+        function searchMemorials() {
+            const searchTerm = document.getElementById('searchInput').value;
+            if (searchTerm.trim()) {
+                fetch(`${API_BASE}/memorials?search=${encodeURIComponent(searchTerm)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            displayMemorials(data.data);
+                        } else {
+                            console.error('Search failed:', data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error searching memorials:', error);
+                    });
+            } else {
+                loadMemorials(); // Load all memorials if search is empty
+            }
+        }
+    </script>
+</body>
+</html>

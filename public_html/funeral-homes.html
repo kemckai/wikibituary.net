@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Funeral Homes - Wikibituary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #7f8c8d;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .auth-buttons button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background 0.3s;
+        }
+        
+        .auth-buttons button:hover {
+            background: #2980b9;
+        }
+        
+        .page-hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), 
+                        url('https://images.unsplash.com/photo-1511895426328-dc8714191300?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .cta-button:hover {
+            background: #2980b9;
+        }
+        
+        .features-section {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .how-it-works {
+            padding: 4rem 0;
+            background-color: var(--light);
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .step-number {
+            background: var(--accent);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .subscription {
+            padding: 4rem 0;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+        
+        .subscription h2 {
+            margin-bottom: 1rem;
+        }
+        
+        .subscription p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .pricing-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .pricing-card {
+            background: white;
+            color: var(--dark);
+            border-radius: 8px;
+            padding: 2rem;
+            width: 300px;
+            box-shadow: var(--shadow);
+        }
+        
+        .pricing-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: var(--accent);
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .pricing-features li:before {
+            content: "✓";
+            color: var(--success);
+            position: absolute;
+            left: 0;
+        }
+        
+        .testimonials {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .testimonial {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .testimonial-company {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin: 1rem 0;
+            }
+            
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <a href="index.html" style="color: white; text-decoration: none;">Wikibituary</a>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="memorials.html">Memorials</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="funeral-homes.html" style="color: var(--accent);">For Funeral Homes</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button onclick="openModal('loginModal')">Log In</button>
+                    <button onclick="openModal('signupModal')">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>For Funeral Homes</h1>
+            <p>Provide families with beautiful, lasting memorials that honor their loved ones and create meaningful connections.</p>
+            <button class="cta-button" onclick="openSubscriptionModal('basic')">Start Your Subscription</button>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Wikibituary?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Professional Memorials</h3>
+                    <p>Create beautiful, customizable memorial pages that reflect your funeral home's brand and provide families with a lasting tribute to their loved ones.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Family Engagement</h3>
+                    <p>Enable families and friends to contribute photos, stories, and memories, creating a rich tapestry of remembrance that brings comfort during difficult times.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3>Connected Lives</h3>
+                    <p>Link memorials to family members and friends, showing how lives were interconnected and creating a comprehensive family history.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Historical Preservation</h3>
+                    <p>After 100 years, memorials become part of our public historical archive, ensuring legacies are preserved for future generations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Simple Process for Funeral Homes</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Subscribe</h3>
+                    <p>Choose a subscription plan that fits your funeral home's needs and budget.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Create</h3>
+                    <p>Set up beautiful memorial pages for your clients with photos, stories, and custom branding.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Invite</h3>
+                    <p>Share the memorial with family and friends to contribute memories and condolences.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Preserve</h3>
+                    <p>The memorial becomes a permanent part of our historical archive for future generations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="subscription">
+        <div class="container">
+            <h2>Subscription Plans</h2>
+            <p>Choose the plan that works best for your funeral home to provide families with beautiful, lasting memorials.</p>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Basic</h3>
+                    <div class="price">$49/month</div>
+                    <ul class="pricing-features">
+                        <li>Up to 10 memorials</li>
+                        <li>Basic customization</li>
+                        <li>Photo galleries</li>
+                        <li>Standard support</li>
+                        <li>Email notifications</li>
+                    </ul>
+                    <button class="cta-button" onclick="openSubscriptionModal('basic')">Select Plan</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Professional</h3>
+                    <div class="price">$99/month</div>
+                    <ul class="pricing-features">
+                        <li>Up to 25 memorials</li>
+                        <li>Advanced customization</li>
+                        <li>Video tributes</li>
+                        <li>Priority support</li>
+                        <li>Memorial linking</li>
+                        <li>Custom branding</li>
+                    </ul>
+                    <button class="cta-button" onclick="openSubscriptionModal('professional')">Select Plan</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">$199/month</div>
+                    <ul class="pricing-features">
+                        <li>Unlimited memorials</li>
+                        <li>Full customization</li>
+                        <li>Video & audio tributes</li>
+                        <li>24/7 premium support</li>
+                        <li>Advanced analytics</li>
+                        <li>White-label options</li>
+                        <li>API access</li>
+                    </ul>
+                    <button class="cta-button" onclick="openSubscriptionModal('enterprise')">Select Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Funeral Homes Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "Wikibituary has transformed how we serve families. The memorial pages are beautiful and easy to create, and families love being able to share memories and photos."
+                    </div>
+                    <div class="testimonial-author">Sarah Mitchell</div>
+                    <div class="testimonial-company">Mitchell Funeral Home, Springfield</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "The subscription model works perfectly for our business. We can offer families a valuable service while maintaining our professional standards."
+                    </div>
+                    <div class="testimonial-author">Robert Chen</div>
+                    <div class="testimonial-company">Chen Memorial Services, Chicago</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "Our families appreciate the historical aspect - knowing their loved one's story will be preserved for future generations brings them comfort."
+                    </div>
+                    <div class="testimonial-author">Maria Rodriguez</div>
+                    <div class="testimonial-company">Rodriguez Family Funeral Home, Peoria</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Wikibituary</h3>
+                    <p>Preserving life stories for future generations through beautiful digital memorials.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="memorials.html">Recent Memorials</a></li>
+                        <li><a href="funeral-homes.html">Create a Memorial</a></li>
+                        <li><a href="funeral-homes.html">For Funeral Homes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="contact.html">Help Center</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="content-removal-request.php">Content Removal Request</a></li>
+                        <li><a href="mailto:legal@wikibituary.com">GDPR Compliance</a></li>
+                        <li><a href="mailto:legal@wikibituary.com">Data Retention Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="privacy-policy.php">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.php">Terms of Service</a></li>
+                        <li><a href="cookie-policy.php">Cookie Policy</a></li>
+                        <li><a href="dmca.php">DMCA Policy</a></li>
+                        <li><a href="accessibility.php">Accessibility Statement</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="https://facebook.com/wikibituary" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="https://twitter.com/wikibituary" target="_blank"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="https://instagram.com/wikibituary" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Wikibituary LLC. All rights reserved. | Preserving memories for future generations.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+                    Licensed Funeral Service Provider | EIN: 12-3456789 | State License: IL-FH-2023-001
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const API_BASE = '/api';
+        
+        // Load subscription plans on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSubscriptionPlans();
+        });
+
+        function openModal(modalId) {
+            alert('In a complete implementation, this would open the ' + modalId + ' modal.');
+        }
+
+        function loadSubscriptionPlans() {
+            fetch(`${API_BASE}/plans`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        displaySubscriptionPlans(data.data);
+                    } else {
+                        console.error('Failed to load subscription plans:', data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading subscription plans:', error);
+                    // Fallback to static content
+                });
+        }
+
+        function displaySubscriptionPlans(plans) {
+            const container = document.querySelector('.pricing-section .container');
+            const existingCards = container.querySelectorAll('.pricing-card');
+            
+            // Remove existing cards except the first one (which is our template)
+            existingCards.forEach((card, index) => {
+                if (index > 0) card.remove();
+            });
+
+            // Add new pricing cards
+            plans.forEach(plan => {
+                const card = createPricingCard(plan);
+                container.appendChild(card);
+            });
+        }
+
+        function createPricingCard(plan) {
+            const card = document.createElement('div');
+            card.className = 'pricing-card';
+            
+            const features = JSON.parse(plan.features || '[]');
+            const featuresList = features.map(feature => `<li>${feature}</li>`).join('');
+            
+            const yearlySavings = plan.price_yearly ? 
+                Math.round(((plan.price_monthly * 12 - plan.price_yearly) / (plan.price_monthly * 12)) * 100) : 0;
+            
+            const maxMemorials = plan.max_memorials == 0 ? 'Unlimited' : plan.max_memorials;
+            
+            card.innerHTML = `
+                <div class="plan-header">
+                    <h3>${plan.name}</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount">${plan.price_monthly}</span>
+                        <span class="period">/month</span>
+                    </div>
+                    ${plan.price_yearly ? `
+                        <div class="yearly-price">
+                            <span class="currency">$</span>
+                            <span class="amount">${plan.price_yearly}</span>
+                            <span class="period">/year</span>
+                            <span class="savings">Save ${yearlySavings}%</span>
+                        </div>
+                    ` : ''}
+                </div>
+                <div class="plan-description">
+                    <p>${plan.description}</p>
+                    <p><strong>Max Memorials:</strong> ${maxMemorials}</p>
+                </div>
+                <ul class="features">
+                    ${featuresList}
+                </ul>
+                <button class="cta-button" onclick="openSubscriptionModal('${plan.name.toLowerCase()}')">
+                    Select Plan
+                </button>
+            `;
+            
+            return card;
+        }
+
+        function openSubscriptionModal(planType) {
+            // In a real implementation, this would open a modal with:
+            // - Plan details
+            // - Payment form (Stripe integration)
+            // - Terms acceptance
+            // - Subscription processing
+            
+            alert(`Subscription modal for ${planType} plan would open here.\n\nIn a complete implementation, this would:\n- Show plan details\n- Collect payment information\n- Process subscription via Stripe\n- Send confirmation email\n- Redirect to dashboard`);
+        }
+    </script>
+</body>
+</html>
