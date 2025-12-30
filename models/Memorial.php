@@ -1,6 +1,6 @@
 <?php
 // models/Memorial.php
-require_once 'config/database.php';
+require_once '../config/database.php';
 
 class Memorial {
     private $conn;

@@ -1,6 +1,6 @@
 <?php
 // models/Subscription.php
-require_once 'config/database.php';
+require_once '../config/database.php';
 
 class Subscription {
     private $conn;

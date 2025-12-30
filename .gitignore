@@ -1,6 +1,6 @@
 # Database configuration with credentials
-public_html/config/database.php
-public_html/config/database.production.php
+config/database.php
+config/database.production.php
 
 # Local development files
 *.log
@@ -33,7 +33,7 @@ composer.lock
 *.swp
 
 # Server files
-public_html/wikibituary.zip
+wikibituary.zip
 
 # Environment files
 .env

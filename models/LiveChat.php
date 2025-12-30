@@ -1,6 +1,6 @@
 <?php
 // models/LiveChat.php
-require_once 'config/database.php';
+require_once '../config/database.php';
 
 class LiveChat {
     private $conn;

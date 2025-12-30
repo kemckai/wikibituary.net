@@ -32,21 +32,20 @@ private $password = "YourActualPassword123!"; // YOUR password
 
 ### Step 4: Upload Files to Hostinger
 
-Upload these files/folders to your public_html directory:
+Upload all files and folders to your public_html directory on Hostinger:
 
 ```
-public_html/
-├── api/
-│   ├── signup.php
-│   ├── login.php
-│   └── social-auth.php
-├── assets/
-│   ├── js/
-│   │   ├── signup-modal.js
-│   │   └── live-chat.js
-│   └── css/
-├── config/
-│   └── database.php (UPDATE THIS WITH YOUR CREDENTIALS)
+api/
+├── signup.php
+├── login.php
+└── social-auth.php
+assets/
+├── js/
+│   ├── signup-modal.js
+│   └── live-chat.js
+└── css/
+config/
+└── database.php (UPDATE THIS WITH YOUR CREDENTIALS)
 ├── models/
 │   └── User.php
 ├── index.php

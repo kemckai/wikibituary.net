@@ -4,7 +4,7 @@
 
 ### Option 1: Automated Setup (Recommended)
 ```bash
-cd /Users/spectorclef/Documents/DEV/wikibituary.net/public_html
+cd /Users/spectorclef/Documents/DEV/wikibituary.net
 ./setup-local.sh
 ```
 
