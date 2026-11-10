@@ -1812,11 +1812,7 @@
                 loginForm.addEventListener('submit', handleLoginForm);
             }
 
-            // Signup form
-            const signupForm = document.getElementById('signupForm');
-            if (signupForm) {
-                signupForm.addEventListener('submit', handleSignupForm);
-            }
+            // Signup form submission is handled by assets/js/signup-modal.js
         }
 
         // Modal functions
@@ -1862,6 +1858,31 @@
             planSelect.value = plan;
             
             openModal('subscriptionModal');
+        }
+
+        // Form message helpers
+        function formMessages(formId) {
+            const form = document.getElementById(formId);
+            const scope = (form && form.closest('.modal-content')) || form || document;
+            return {
+                success: scope.querySelector('.success-message'),
+                error: scope.querySelector('.error-message:not([id$="Error"])') || scope.querySelector('[id$="Error"].error-message')
+            };
+        }
+        function showSuccess(formId, text) {
+            const m = formMessages(formId);
+            if (m.error) m.error.style.display = 'none';
+            if (m.success) { const span = m.success.querySelector('span'); (span || m.success).textContent = text; m.success.style.display = 'block'; }
+        }
+        function showError(formId, text) {
+            const m = formMessages(formId);
+            if (m.success) m.success.style.display = 'none';
+            if (m.error) { m.error.textContent = text; m.error.style.display = 'block'; } else { alert(text); }
+        }
+        function hideMessages(formId) {
+            const m = formMessages(formId);
+            if (m.success) m.success.style.display = 'none';
+            if (m.error) m.error.style.display = 'none';
         }
 
         // Form handlers
@@ -1920,7 +1941,7 @@
             
             // Simulate login validation
             if (email && password) {
-                console.log('Login attempt:', { email, password });
+                
                 showSuccess('loginForm', 'Login successful! Redirecting to dashboard...');
                 
                 setTimeout(() => {
